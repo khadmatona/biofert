@@ -140,6 +140,8 @@ export class OrdersService {
       shippingAddress: { address1: city, city, country: "MA" },
       notes: [
         offer.label,
+        `الاسم: ${dto.fullName.trim()}`,
+        `المدينة: ${city}`,
         "العنوان الكامل يؤكد مع الزبونة في المكالمة",
         dto.pageUrl ? `Source: ${dto.pageUrl}` : null,
       ]
