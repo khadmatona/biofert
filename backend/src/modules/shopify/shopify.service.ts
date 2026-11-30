@@ -231,6 +231,10 @@ export class ShopifyService {
       lineItems: input.lineItems.map((line) => ({
         variantId: line.variantId,
         quantity: line.quantity,
+        // orderCreate defaults requiresShipping to false, which makes Shopify
+        // treat the order as "Shipping not required" and drop the address
+        // (and with it the customer's name and city).
+        requiresShipping: true,
         ...(line.unitPrice
           ? { priceSet: { shopMoney: { amount: line.unitPrice, currencyCode: "MAD" } } }
           : {}),
@@ -260,28 +264,36 @@ export class ShopifyService {
       ...(input.sourceName ? { sourceName: input.sourceName } : {}),
     };
 
-    // customer.toUpsert requires an email (or an existing customer id) to
-    // identify/create the Customer record — phone alone isn't accepted.
-    // Email is optional on this storefront (phone is the primary contact
-    // for COD confirmation), so only attempt the upsert when we have one;
-    // otherwise the order still carries the top-level email/phone above,
-    // it just isn't linked to a Shopify Customer entity.
-    if (input.customer.email) {
-      orderInput.customer = {
-        toUpsert: {
-          email: input.customer.email,
-          phone: input.customer.phone,
-          firstName: input.customer.firstName,
-          lastName: input.customer.lastName,
-        },
-      };
-    }
+    // Billing mirrors shipping so the name and city always show on the order.
+    orderInput.billingAddress = orderInput.shippingAddress;
 
-    const variables = { order: orderInput };
+    // Always link (or create) a Shopify Customer so the Orders list shows the
+    // client name. Email is optional on this storefront, so the phone number
+    // identifies the customer when there is no email.
+    orderInput.customer = {
+      toUpsert: {
+        ...(input.customer.email ? { email: input.customer.email } : {}),
+        phone: input.customer.phone,
+        firstName: input.customer.firstName,
+        lastName: input.customer.lastName,
+      },
+    };
 
-    const data = await this.adminFetch<{
+    type OrderCreateResponse = {
       orderCreate: { order: { id: string; name: string } | null; userErrors: ShopifyUserError[] };
-    }>(mutation, variables);
+    };
+
+    let data = await this.adminFetch<OrderCreateResponse>(mutation, { order: orderInput });
+
+    // If Shopify refuses the customer link (e.g. the phone already belongs to
+    // another customer), retry once without it so the order is never lost.
+    // The name and city still live on the shipping/billing addresses.
+    if (!data.orderCreate.order && data.orderCreate.userErrors.length > 0) {
+      const firstTry = data.orderCreate.userErrors.map((e) => e.message).join("; ");
+      this.logger.warn(`orderCreate with customer link failed (${firstTry}); retrying without it`);
+      delete orderInput.customer;
+      data = await this.adminFetch<OrderCreateResponse>(mutation, { order: orderInput });
+    }
 
     if (data.orderCreate.userErrors.length > 0) {
       const message = data.orderCreate.userErrors.map((e) => e.message).join("; ");
