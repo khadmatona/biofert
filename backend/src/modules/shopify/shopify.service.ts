@@ -267,17 +267,27 @@ export class ShopifyService {
     // Billing mirrors shipping so the name and city always show on the order.
     orderInput.billingAddress = orderInput.shippingAddress;
 
-    // Always link (or create) a Shopify Customer so the Orders list shows the
-    // client name. Email is optional on this storefront, so the phone number
-    // identifies the customer when there is no email.
-    orderInput.customer = {
-      toUpsert: {
-        ...(input.customer.email ? { email: input.customer.email } : {}),
-        phone: input.customer.phone,
-        firstName: input.customer.firstName,
-        lastName: input.customer.lastName,
-      },
-    };
+    // Link a Shopify Customer so the Orders list shows the client name.
+    // toUpsert only accepts email or id (phone alone is rejected), so when
+    // there is no email we find or create the customer by phone first and
+    // associate it by id. Any failure here is non-fatal: the order is still
+    // created, with the name and city on its shipping/billing addresses.
+    if (input.customer.email) {
+      orderInput.customer = {
+        toUpsert: {
+          email: input.customer.email,
+          phone: input.customer.phone,
+          firstName: input.customer.firstName,
+          lastName: input.customer.lastName,
+        },
+      };
+    } else {
+      const customerId = await this.findOrCreateCustomerByPhone(input.customer).catch((err: unknown) => {
+        this.logger.warn(`Customer link by phone skipped: ${err instanceof Error ? err.message : String(err)}`);
+        return null;
+      });
+      if (customerId) orderInput.customer = { toAssociate: { id: customerId } };
+    }
 
     type OrderCreateResponse = {
       orderCreate: { order: { id: string; name: string } | null; userErrors: ShopifyUserError[] };
@@ -305,5 +315,38 @@ export class ShopifyService {
     }
 
     return { orderId: data.orderCreate.order.id, orderName: data.orderCreate.order.name };
+  }
+
+  /** Finds a customer by phone, or creates one with the name. Returns its id. */
+  private async findOrCreateCustomerByPhone(customer: {
+    phone?: string | null;
+    firstName?: string | null;
+    lastName?: string | null;
+  }): Promise<string | null> {
+    if (!customer.phone) return null;
+
+    const found = await this.adminFetch<{ customers: { nodes: { id: string }[] } }>(
+      `query FindCustomerByPhone($q: String!) { customers(first: 1, query: $q) { nodes { id } } }`,
+      { q: `phone:${customer.phone}` },
+    );
+    const existing = found.customers.nodes[0];
+    if (existing) return existing.id;
+
+    const created = await this.adminFetch<{
+      customerCreate: { customer: { id: string } | null; userErrors: ShopifyUserError[] };
+    }>(
+      `mutation CreateCustomer($input: CustomerInput!) { customerCreate(input: $input) { customer { id } userErrors { field message } } }`,
+      {
+        input: {
+          phone: customer.phone,
+          firstName: customer.firstName ?? undefined,
+          lastName: customer.lastName ?? undefined,
+        },
+      },
+    );
+    if (created.customerCreate.userErrors.length > 0) {
+      throw new Error(created.customerCreate.userErrors.map((e) => e.message).join("; "));
+    }
+    return created.customerCreate.customer?.id ?? null;
   }
 }
