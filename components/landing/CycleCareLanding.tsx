@@ -7,6 +7,7 @@ import {
   cyclecareImages,
   cyclecareOffers,
   formatMad,
+  type CyclecareHeaderPrice,
   type CyclecareOffer,
 } from "@/lib/landing/cyclecare";
 import { getMetaClickIds, trackPixel } from "@/lib/landing/pixel";
@@ -29,9 +30,18 @@ function pixelParams(offer: CyclecareOffer) {
   };
 }
 
-export function CycleCareLanding() {
-  const [offerId, setOfferId] = useState<CyclecareOffer["id"]>(cyclecareOffers[0].id);
-  const offer = cyclecareOffers.find((o) => o.id === offerId) ?? cyclecareOffers[0];
+interface CycleCareLandingProps {
+  /** Offer set shown on this page (defaults to the /lp/cyclecare offers). */
+  offers?: CyclecareOffer[];
+  headerPrice?: CyclecareHeaderPrice;
+}
+
+export function CycleCareLanding({
+  offers = cyclecareOffers,
+  headerPrice = cyclecareHeaderPrice,
+}: CycleCareLandingProps = {}) {
+  const [offerId, setOfferId] = useState<string>(offers[0].id);
+  const offer = offers.find((o) => o.id === offerId) ?? offers[0];
 
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
@@ -46,7 +56,8 @@ export function CycleCareLanding() {
   const startedRef = useRef(false);
 
   useEffect(() => {
-    trackPixel("ViewContent", pixelParams(cyclecareOffers[0]));
+    trackPixel("ViewContent", pixelParams(offers[0]));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function scrollToCheckout() {
@@ -151,10 +162,10 @@ export function CycleCareLanding() {
             <div className={styles.productName}>Biofert CycleCare</div>
             <div className={styles.priceRow}>
               <span className={styles.discountTag} dir="ltr">
-                {cyclecareHeaderPrice.discountLabel}
+                {headerPrice.discountLabel}
               </span>
-              <span className={styles.oldPrice}>{formatMad(cyclecareHeaderPrice.compareAt)}</span>
-              <span className={styles.newPrice}>{formatMad(cyclecareHeaderPrice.price)}</span>
+              <span className={styles.oldPrice}>{formatMad(headerPrice.compareAt)}</span>
+              <span className={styles.newPrice}>{formatMad(headerPrice.price)}</span>
             </div>
           </div>
 
@@ -165,7 +176,7 @@ export function CycleCareLanding() {
           </div>
 
           <div className={styles.packageList} role="radiogroup" aria-label="اختاري العرض">
-            {cyclecareOffers.map((o) => {
+            {offers.map((o) => {
               const selected = o.id === offerId;
               return (
                 <label
