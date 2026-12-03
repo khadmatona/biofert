@@ -21,7 +21,7 @@ export const cyclecareImages = {
 
 export interface CyclecareOffer {
   /** Must match a key of LANDING_OFFERS in the backend. */
-  id: "cyclecare-1" | "cyclecare-3" | "cyclecare-5";
+  id: string;
   badge: string;
   quantity: number;
   title: string;
@@ -59,7 +59,55 @@ export const cyclecareOffers: CyclecareOffer[] = [
   },
 ];
 
-export const cyclecareHeaderPrice = { price: 199, compareAt: 349, discountLabel: "-43%" };
+export interface CyclecareHeaderPrice {
+  price: number;
+  compareAt: number;
+  discountLabel: string;
+}
+
+export const cyclecareHeaderPrice: CyclecareHeaderPrice = {
+  price: 199,
+  compareAt: 349,
+  discountLabel: "-43%",
+};
+
+/**
+ * V2 price test (/lp/cyclecare-v2): 1 box 99, 2 boxes 180, 3 boxes 250.
+ * Orders go to the "CycleCare V2" Shopify product (handle cyclecare-v2) —
+ * see the cyclecare-v2-* entries in the backend's landing-offers.ts.
+ */
+export const cyclecareV2Offers: CyclecareOffer[] = [
+  {
+    id: "cyclecare-v2-1",
+    badge: "العرض التجريبي",
+    quantity: 1,
+    title: "قَرعة واحدة (30 حبة)",
+    price: 99,
+    compareAt: 299,
+  },
+  {
+    id: "cyclecare-v2-2",
+    badge: "الأكثر طلباً",
+    quantity: 2,
+    title: "جوج قراعي (60 حبة)",
+    price: 180,
+    compareAt: 598,
+  },
+  {
+    id: "cyclecare-v2-3",
+    badge: "الأكثر توفيراً",
+    quantity: 3,
+    title: "3 قراعي (90 حبة)",
+    price: 250,
+    compareAt: 897,
+  },
+];
+
+export const cyclecareV2HeaderPrice: CyclecareHeaderPrice = {
+  price: 99,
+  compareAt: 299,
+  discountLabel: "-67%",
+};
 
 export function formatMad(amount: number): string {
   return `MAD${amount.toFixed(2)}`;
