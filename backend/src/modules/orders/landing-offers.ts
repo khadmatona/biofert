@@ -45,6 +45,28 @@ export const LANDING_OFFERS: Record<string, LandingOffer> = {
     label: "CycleCare — الأكثر توفيراً: 3 + 2 مجاناً = 5 قراعي (549 درهم)",
     source: "lp-cyclecare",
   },
+  // --- V2 price test (/lp/cyclecare-v2) → Shopify product "CycleCare V2" ----
+  "cyclecare-v2-1": {
+    productHandle: "cyclecare-v2",
+    quantity: 1,
+    total: "99.00",
+    label: "CycleCare V2 — العرض التجريبي: قرعة واحدة (99 درهم)",
+    source: "lp-cyclecare-v2",
+  },
+  "cyclecare-v2-2": {
+    productHandle: "cyclecare-v2",
+    quantity: 2,
+    total: "180.00",
+    label: "CycleCare V2 — الأكثر طلباً: جوج قراعي (180 درهم)",
+    source: "lp-cyclecare-v2",
+  },
+  "cyclecare-v2-3": {
+    productHandle: "cyclecare-v2",
+    quantity: 3,
+    total: "250.00",
+    label: "CycleCare V2 — الأكثر توفيراً: 3 قراعي (250 درهم)",
+    source: "lp-cyclecare-v2",
+  },
 };
 
 export const LANDING_OFFER_IDS = Object.keys(LANDING_OFFERS);
