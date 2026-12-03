@@ -292,7 +292,9 @@ export class OrdersService {
   }
 
   private assertPurchasable(variant: AdminProductVariant, quantity: number): void {
-    if (variant.product.status !== "ACTIVE") {
+    // UNLISTED = sellable but hidden from the storefront catalog (used for
+    // ad-only landing products such as "CycleCare V2").
+    if (variant.product.status !== "ACTIVE" && variant.product.status !== "UNLISTED") {
       throw new BadRequestException(`Product "${variant.product.title}" is not available.`);
     }
     // availableForSale is Shopify's own authoritative "can this be sold"
