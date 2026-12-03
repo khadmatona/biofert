@@ -18,7 +18,7 @@ export interface AdminProductVariant {
   product: {
     id: string;
     title: string;
-    status: "ACTIVE" | "ARCHIVED" | "DRAFT";
+    status: "ACTIVE" | "ARCHIVED" | "DRAFT" | "UNLISTED";
   };
 }
 
