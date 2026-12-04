@@ -111,6 +111,8 @@ export class OrdersService {
       throw new BadRequestException("المرجو إدخال رقم هاتف صحيح.");
     }
 
+    await this.assertNotSpam(normalizedPhone, meta.clientIp);
+
     const variant = await this.shopify.getFirstVariantByHandle(offer.productHandle);
     if (!variant) {
       throw new ServiceUnavailableException("This offer is temporarily unavailable.");
@@ -144,12 +146,16 @@ export class OrdersService {
         `المدينة: ${city}`,
         "العنوان الكامل يؤكد مع الزبونة في المكالمة",
         dto.pageUrl ? `Source: ${dto.pageUrl}` : null,
+        meta.clientIp ? `IP: ${meta.clientIp}` : null,
+        meta.userAgent ? `Device: ${meta.userAgent.slice(0, 300)}` : null,
       ]
         .filter(Boolean)
         .join("\n"),
       tags: [...ORDER_TAGS, offer.source],
       sourceName: offer.source,
       totalOverride: total,
+      clientIp: meta.clientIp,
+      userAgent: meta.userAgent?.slice(0, 500),
     });
 
     if (dto.eventId && this.capi) {
@@ -174,6 +180,34 @@ export class OrdersService {
     return result;
   }
 
+  /**
+   * Fake-order guard for ad landing pages: the same phone or the same IP
+   * can't keep placing orders. Limits are env-tunable.
+   */
+  private async assertNotSpam(phone: string, clientIp?: string): Promise<void> {
+    const since = new Date(Date.now() - 24 * 60 * 60 * 1000);
+    const maxPerPhone = Number(process.env.LANDING_MAX_ORDERS_PER_PHONE_24H ?? 2);
+    const maxPerIp = Number(process.env.LANDING_MAX_ORDERS_PER_IP_24H ?? 3);
+
+    const [phoneCount, ipCount] = await Promise.all([
+      this.prisma.order.count({
+        where: { customerPhone: phone, createdAt: { gte: since } },
+      }),
+      clientIp
+        ? this.prisma.order.count({ where: { clientIp, createdAt: { gte: since } } })
+        : Promise.resolve(0),
+    ]);
+
+    if (phoneCount >= maxPerPhone || ipCount >= maxPerIp) {
+      this.logger.warn(
+        `Landing order blocked: phone=${phone} (${phoneCount}) ip=${clientIp} (${ipCount})`
+      );
+      throw new BadRequestException(
+        "تم تسجيل طلبك مسبقاً. سيتصل بك فريقنا قريباً لتأكيده."
+      );
+    }
+  }
+
   private async placeOrder(params: {
     idempotencyKey: string;
     resolvedItems: {
@@ -189,6 +223,8 @@ export class OrdersService {
     tags: string[];
     sourceName?: string;
     totalOverride?: Prisma.Decimal;
+    clientIp?: string;
+    userAgent?: string;
   }): Promise<CreateOrderResult> {
     const { resolvedItems } = params;
     const dto = {
@@ -224,6 +260,8 @@ export class OrdersService {
           total,
           currency,
           notes: dto.notes,
+          clientIp: params.clientIp,
+          userAgent: params.userAgent,
           items: {
             create: resolvedItems.map((r) => ({
               shopifyProductId: r.variant.product.id,
