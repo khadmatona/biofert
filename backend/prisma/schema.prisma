@@ -46,6 +46,11 @@ model Order {
 
   notes             String?
 
+  // Visitor IP / browser of the request that placed the order (landing
+  // pages). Used to spot and rate-limit fake-order spam.
+  clientIp          String?
+  userAgent         String?
+
   items             OrderItem[]
 
   createdAt         DateTime    @default(now())
@@ -53,6 +58,8 @@ model Order {
 
   @@index([status])
   @@index([createdAt])
+  @@index([customerPhone, createdAt])
+  @@index([clientIp, createdAt])
 }
 
 model OrderItem {
