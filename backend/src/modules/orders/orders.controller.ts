@@ -16,6 +16,7 @@ import { CreateOrderDto } from "./dto/create-order.dto";
 import { CreateLandingOrderDto } from "./dto/create-landing-order.dto";
 import { UpdateOrderStatusDto } from "./dto/update-order-status.dto";
 import { OrdersService } from "./orders.service";
+import { getClientIp } from "../../common/client-ip";
 
 @Controller("api/orders")
 export class OrdersController {
@@ -34,9 +35,7 @@ export class OrdersController {
   @Throttle({ default: { limit: 5, ttl: 60_000 } })
   @Post("landing")
   async createLanding(@Body() dto: CreateLandingOrderDto, @Req() req: Request) {
-    const forwarded = req.headers["x-forwarded-for"];
-    const clientIp =
-      (Array.isArray(forwarded) ? forwarded[0] : forwarded)?.split(",")[0]?.trim() || req.ip;
+    const clientIp = getClientIp(req);
     const order = await this.ordersService.createLanding(dto, {
       clientIp,
       userAgent: req.headers["user-agent"],
