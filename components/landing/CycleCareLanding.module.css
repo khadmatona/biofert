@@ -490,3 +490,38 @@
 .toastShow {
   transform: translate(-50%, 0);
 }
+
+/* WhatsApp order verification */
+.verifyBox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 14px;
+  border: 2px solid #25d366;
+  border-radius: 10px;
+  background: #effbf3;
+  text-align: center;
+  font-size: 15px;
+}
+.verifyBox strong {
+  font-size: 17px;
+  color: #128c4a;
+}
+.whatsappBtn {
+  display: block;
+  padding: 14px;
+  border-radius: 10px;
+  background: #25d366;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.verifyCode {
+  font-size: 14px;
+  color: #444;
+}
+.verifyWaiting {
+  font-size: 13px;
+  color: #777;
+}
