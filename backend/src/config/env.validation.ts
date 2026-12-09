@@ -52,6 +52,32 @@ class EnvironmentVariables {
   @IsOptional()
   @IsString()
   META_TEST_EVENT_CODE?: string;
+
+  // Optional — WhatsApp number verification for landing-page orders.
+  // LANDING_WHATSAPP_VERIFY=true turns it on (needs WHATSAPP_BUSINESS_NUMBER).
+  @IsOptional()
+  @IsString()
+  LANDING_WHATSAPP_VERIFY?: string;
+
+  @IsOptional()
+  @IsString()
+  WHATSAPP_BUSINESS_NUMBER?: string;
+
+  @IsOptional()
+  @IsString()
+  WHATSAPP_VERIFY_TOKEN?: string;
+
+  @IsOptional()
+  @IsString()
+  WHATSAPP_ACCESS_TOKEN?: string;
+
+  @IsOptional()
+  @IsString()
+  WHATSAPP_PHONE_NUMBER_ID?: string;
+
+  @IsOptional()
+  @IsString()
+  WHATSAPP_APP_SECRET?: string;
 }
 
 export function validateEnv(config: Record<string, unknown>) {
