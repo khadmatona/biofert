@@ -42,7 +42,9 @@ export class LandingVerificationService {
 
   static isEnabled(): boolean {
     return (
-      process.env.LANDING_WHATSAPP_VERIFY === "true" && !!process.env.WHATSAPP_BUSINESS_NUMBER
+      process.env.LANDING_WHATSAPP_VERIFY === "true" &&
+      !!process.env.WHATSAPP_BUSINESS_NUMBER &&
+      !!process.env.WHATSAPP_APP_SECRET
     );
   }
 
