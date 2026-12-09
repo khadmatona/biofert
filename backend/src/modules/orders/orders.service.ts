@@ -96,7 +96,7 @@ export class OrdersService {
    */
   async createLanding(
     dto: CreateLandingOrderDto,
-    meta: { clientIp?: string; userAgent?: string } = {}
+    meta: { clientIp?: string; userAgent?: string; whatsappVerified?: boolean } = {}
   ): Promise<CreateOrderResult> {
     const existing = await this.prisma.order.findUnique({
       where: { idempotencyKey: dto.idempotencyKey },
@@ -148,10 +148,11 @@ export class OrdersService {
         dto.pageUrl ? `Source: ${dto.pageUrl}` : null,
         meta.clientIp ? `IP: ${meta.clientIp}` : null,
         meta.userAgent ? `Device: ${meta.userAgent.slice(0, 300)}` : null,
+        meta.whatsappVerified ? "✅ رقم الهاتف مؤكد عبر واتساب" : null,
       ]
         .filter(Boolean)
         .join("\n"),
-      tags: [...ORDER_TAGS, offer.source],
+      tags: [...ORDER_TAGS, offer.source, ...(meta.whatsappVerified ? ["whatsapp-verified"] : [])],
       sourceName: offer.source,
       totalOverride: total,
       clientIp: meta.clientIp,
