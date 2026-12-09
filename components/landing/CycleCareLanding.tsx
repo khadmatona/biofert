@@ -48,7 +48,12 @@ export function CycleCareLanding({
   const [city, setCity] = useState("");
 
   const [idempotencyKey] = useState(() => crypto.randomUUID());
-  const [status, setStatus] = useState<"idle" | "submitting" | "done">("idle");
+  const [status, setStatus] = useState<"idle" | "submitting" | "verify" | "done">("idle");
+  const [verification, setVerification] = useState<{
+    id: string;
+    code: string;
+    whatsappUrl: string;
+  } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [toastVisible, setToastVisible] = useState(false);
 
@@ -115,15 +120,56 @@ export function CycleCareLanding({
         return;
       }
 
-      trackPixel("Purchase", pixelParams(offer), eventId);
-      setStatus("done");
-      setToastVisible(true);
-      window.setTimeout(() => setToastVisible(false), 6000);
+      const body = (await response.json().catch(() => ({}))) as {
+        verification?: { id: string; code: string; whatsappUrl: string };
+      };
+      if (body.verification) {
+        // Order is held until the customer confirms from their WhatsApp.
+        setVerification(body.verification);
+        setStatus("verify");
+        return;
+      }
+
+      completeOrder();
     } catch {
       setError(NETWORK_ERROR);
       setStatus("idle");
     }
   }
+
+  function completeOrder() {
+    trackPixel("Purchase", pixelParams(offer), `lp-cyclecare-${idempotencyKey}`);
+    setStatus("done");
+    setToastVisible(true);
+    window.setTimeout(() => setToastVisible(false), 6000);
+  }
+
+  // While waiting for the WhatsApp confirmation, poll the backend.
+  useEffect(() => {
+    if (status !== "verify" || !verification) return;
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+    if (!apiUrl) return;
+    let stopped = false;
+    const timer = window.setInterval(async () => {
+      try {
+        const res = await fetch(`${apiUrl}/api/orders/landing/verification/${verification.id}`);
+        if (!res.ok) return;
+        const data = (await res.json()) as { status?: string };
+        if (!stopped && data.status === "verified") {
+          stopped = true;
+          window.clearInterval(timer);
+          completeOrder();
+        }
+      } catch {
+        // keep polling
+      }
+    }, 3000);
+    return () => {
+      stopped = true;
+      window.clearInterval(timer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status, verification]);
 
   const ctaButton = (key: string) => (
     <button key={key} type="button" className={styles.ctaBtn} onClick={scrollToCheckout}>
@@ -225,7 +271,21 @@ export function CycleCareLanding({
             <hr />
           </div>
 
-          {status === "done" ? (
+          {status === "verify" && verification ? (
+            <div className={styles.verifyBox} role="status">
+              <strong>آخر خطوة لتأكيد طلبك 👇</strong>
+              <span>
+                اضغطي على الزر وأرسلي الرسالة على واتساب من نفس الرقم الذي كتبتِه ({phone.trim()}).
+              </span>
+              <a className={styles.whatsappBtn} href={verification.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                أكدي طلبك على واتساب
+              </a>
+              <span className={styles.verifyCode}>
+                الرمز: <b dir="ltr">{verification.code}</b>
+              </span>
+              <span className={styles.verifyWaiting}>في انتظار التأكيد...</span>
+            </div>
+          ) : status === "done" ? (
             <div className={styles.successBox} role="status">
               <strong>شكراً لك! {SUCCESS_MESSAGE}</strong>
               <span>
