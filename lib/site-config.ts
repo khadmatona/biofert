@@ -19,7 +19,7 @@ export const productMegaMenu: NavCategory[] = [
       { key: "relaxesWoman", href: "/products/relaxes-woman" },
       { key: "cyclecare", href: "/products/cyclecare" },
     ],
-    images: ["/products/bellafert.png", "/products/cyclecare.png"],
+    images: ["/products/bella-fert-grounded11.webp", "/products/cyclecare-reference-shadow11.webp"],
   },
   {
     key: "lui",
@@ -30,13 +30,13 @@ export const productMegaMenu: NavCategory[] = [
       { key: "powermen", href: "/products/powermen" },
       { key: "smokecleanMen", href: "/products/smokeclean-men" },
     ],
-    images: ["/products/fertimen.png", "/products/powermen.png"],
+    images: ["/products/ferti-man-grounded11.webp", "/products/powermen-reference-shadow11.webp"],
   },
   {
     key: "duo",
     href: "/collections/duo",
     links: [{ key: "packCouple", href: "/products/pack-couple" }],
-    images: ["/products/pack-couple.png", "/products/bellafert.png"],
+    images: ["/products/pack-couple.png", "/products/bella-fert-grounded11.webp"],
   },
   {
     key: "essentiels",
@@ -48,7 +48,7 @@ export const productMegaMenu: NavCategory[] = [
       { key: "relaxesWoman", href: "/products/relaxes-woman" },
       { key: "cyclecare", href: "/products/cyclecare" },
     ],
-    images: ["/products/fertipower.png", "/products/relaxeswoman.png"],
+    images: ["/products/ferti-power-reference-shadow11.webp", "/products/relaxes-woman-reference-shadow11.webp"],
   },
   {
     key: "bestSellers",
@@ -58,7 +58,7 @@ export const productMegaMenu: NavCategory[] = [
       { key: "fertimen", href: "/products/fertimen" },
       { key: "packCouple", href: "/products/pack-couple" },
     ],
-    images: ["/products/bellafert.png", "/products/fertimen.png"],
+    images: ["/products/bella-fert-grounded11.webp", "/products/ferti-man-grounded11.webp"],
   },
 ];
 
