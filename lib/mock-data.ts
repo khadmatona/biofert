@@ -41,9 +41,9 @@ export const products: Product[] = [
       "Complément alimentaire 100% naturel pour soutenir l'ovulation, l'équilibre hormonal et la préparation à la conception.",
     descriptionHtml:
       "<p>BellaFert est un complément alimentaire formulé pour soutenir la fertilité féminine : qualité de l'ovulation, équilibre hormonal et préparation à la conception. À base de collagène marin, extrait de pépins de raisin, ail, sauge et placenta.</p>",
-    featuredImage: img("img-bellafert", "/products/bellafert.png", "Flacon BellaFert"),
+    featuredImage: img("img-bellafert", "/products/bella-fert-grounded11.webp", "Flacon BellaFert"),
     images: [
-      img("img-bellafert-a", "/products/bellafert.png", "BellaFert, flacon"),
+      img("img-bellafert-a", "/products/bella-fert-grounded11.webp", "BellaFert, flacon"),
       img("img-bellafert-b", "/products/pack-couple.png", "BellaFert, avec FertiMen"),
     ],
     priceRange: { minVariantPrice: dh(300), maxVariantPrice: dh(300) },
@@ -73,9 +73,9 @@ export const products: Product[] = [
       "Complément alimentaire 100% naturel pour soutenir la testostérone, l'énergie et la fertilité masculine.",
     descriptionHtml:
       "<p>FertiMen est un complément alimentaire formulé pour soutenir la fertilité masculine : niveaux de testostérone normaux, énergie et santé reproductive. À base de ginseng, maca, fenugrec, zinc et L-arginine.</p>",
-    featuredImage: img("img-fertimen", "/products/fertimen.png", "Flacon FertiMen"),
+    featuredImage: img("img-fertimen", "/products/ferti-man-grounded11.webp", "Flacon FertiMen"),
     images: [
-      img("img-fertimen-a", "/products/fertimen.png", "FertiMen, flacon"),
+      img("img-fertimen-a", "/products/ferti-man-grounded11.webp", "FertiMen, flacon"),
       img("img-fertimen-b", "/products/pack-couple.png", "FertiMen, avec BellaFert"),
     ],
     priceRange: { minVariantPrice: dh(300), maxVariantPrice: dh(300) },
@@ -108,8 +108,8 @@ export const products: Product[] = [
     featuredImage: img("img-pack", "/products/pack-couple.png", "Pack Couple BellaFert et FertiMen"),
     images: [
       img("img-pack-a", "/products/pack-couple.png", "Pack Couple, les deux flacons"),
-      img("img-pack-b", "/products/bellafert.png", "Pack Couple, BellaFert"),
-      img("img-pack-c", "/products/fertimen.png", "Pack Couple, FertiMen"),
+      img("img-pack-b", "/products/bella-fert-grounded11.webp", "Pack Couple, BellaFert"),
+      img("img-pack-c", "/products/ferti-man-grounded11.webp", "Pack Couple, FertiMen"),
     ],
     priceRange: { minVariantPrice: dh(500), maxVariantPrice: dh(500) },
     compareAtPriceRange: { minVariantPrice: dh(600), maxVariantPrice: dh(600) },
@@ -136,8 +136,8 @@ export const products: Product[] = [
     productLine: "Ferti Power",
     shortDescription: "Formule masculine haute concentration pour la vitalité sexuelle et la fertilité.",
     descriptionHtml: "<p>Ferti Power est une formule haute concentration pensée pour soutenir la vitalité sexuelle et la fertilité masculine au quotidien.</p>",
-    featuredImage: img("img-ferti-power", "/products/fertipower.png", "Flacon Ferti Power"),
-    images: [img("img-ferti-power-a", "/products/fertipower.png", "Ferti Power, flacon")],
+    featuredImage: img("img-ferti-power", "/products/ferti-power-reference-shadow11.webp", "Flacon Ferti Power"),
+    images: [img("img-ferti-power-a", "/products/ferti-power-reference-shadow11.webp", "Ferti Power, flacon")],
     priceRange: { minVariantPrice: dh(220), maxVariantPrice: dh(220) },
     variants: [
       { id: "var-ferti-power-1", title: "1 flacon (60 gélules)", price: dh(220), available: true, selectedOptions: [{ name: "Format", value: "1 flacon" }] },
@@ -162,8 +162,8 @@ export const products: Product[] = [
     productLine: "PowerMen",
     shortDescription: "Complément énergie et vitalité pour homme.",
     descriptionHtml: "<p>PowerMen est formulé pour soutenir l'énergie, la performance et la vitalité masculine au quotidien.</p>",
-    featuredImage: img("img-powermen", "/products/powermen.png", "Flacon PowerMen"),
-    images: [img("img-powermen-a", "/products/powermen.png", "PowerMen, flacon")],
+    featuredImage: img("img-powermen", "/products/powermen-reference-shadow11.webp", "Flacon PowerMen"),
+    images: [img("img-powermen-a", "/products/powermen-reference-shadow11.webp", "PowerMen, flacon")],
     priceRange: { minVariantPrice: dh(229), maxVariantPrice: dh(229) },
     compareAtPriceRange: { minVariantPrice: dh(499), maxVariantPrice: dh(499) },
     variants: [
@@ -189,8 +189,8 @@ export const products: Product[] = [
     productLine: "SmokeClean Men",
     shortDescription: "Complément détox pour soutenir le nettoyage des poumons chez les fumeurs.",
     descriptionHtml: "<p>SmokeClean Men aide à soutenir le nettoyage naturel des poumons et à mieux respirer au quotidien.</p>",
-    featuredImage: img("img-smokeclean", "/products/smokeclean-men.png", "Flacon SmokeClean Men"),
-    images: [img("img-smokeclean-a", "/products/smokeclean-men.png", "SmokeClean Men, flacon")],
+    featuredImage: img("img-smokeclean", "/products/SMOKECLEAN-MEN-store11.webp", "Flacon SmokeClean Men"),
+    images: [img("img-smokeclean-a", "/products/SMOKECLEAN-MEN-store11.webp", "SmokeClean Men, flacon")],
     priceRange: { minVariantPrice: dh(249), maxVariantPrice: dh(249) },
     compareAtPriceRange: { minVariantPrice: dh(349), maxVariantPrice: dh(349) },
     variants: [
@@ -216,8 +216,8 @@ export const products: Product[] = [
     productLine: "Relaxes Woman",
     shortDescription: "Complément anti-stress et relaxation pour femme.",
     descriptionHtml: "<p>Relaxes Woman aide à réduire le stress et à améliorer le bien-être, pour un esprit paisible et une vie plus harmonieuse.</p>",
-    featuredImage: img("img-relaxeswoman", "/products/relaxeswoman.png", "Flacon Relaxes Woman"),
-    images: [img("img-relaxeswoman-a", "/products/relaxeswoman.png", "Relaxes Woman, flacon")],
+    featuredImage: img("img-relaxeswoman", "/products/relaxes-woman-reference-shadow11.webp", "Flacon Relaxes Woman"),
+    images: [img("img-relaxeswoman-a", "/products/relaxes-woman-reference-shadow11.webp", "Relaxes Woman, flacon")],
     priceRange: { minVariantPrice: dh(199), maxVariantPrice: dh(199) },
     variants: [
       { id: "var-relaxeswoman-1", title: "1 flacon (60 gélules)", price: dh(199), available: true, selectedOptions: [{ name: "Format", value: "1 flacon" }] },
@@ -242,8 +242,8 @@ export const products: Product[] = [
     productLine: "CycleCare",
     shortDescription: "Complément pour le confort du cycle menstruel.",
     descriptionHtml: "<p>CycleCare aide à réguler le cycle et à soulager les inconforts menstruels, pour des jours plus sereins.</p>",
-    featuredImage: img("img-cyclecare", "/products/cyclecare.png", "Flacon CycleCare"),
-    images: [img("img-cyclecare-a", "/products/cyclecare.png", "CycleCare, flacon")],
+    featuredImage: img("img-cyclecare", "/products/cyclecare-reference-shadow11.webp", "Flacon CycleCare"),
+    images: [img("img-cyclecare-a", "/products/cyclecare-reference-shadow11.webp", "CycleCare, flacon")],
     priceRange: { minVariantPrice: dh(299), maxVariantPrice: dh(299) },
     variants: [
       { id: "var-cyclecare-1", title: "1 flacon (30 gélules)", price: dh(299), available: true, selectedOptions: [{ name: "Format", value: "1 flacon" }] },
