@@ -15,7 +15,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <Link
       href={`/products/${product.handle}`}
-      className="group flex w-full flex-col rounded-lg bg-pink-pale p-4 sm:p-6 lg:p-8"
+      className="group flex w-full flex-col rounded-lg bg-[#FEF8FC] p-4 sm:p-6 lg:p-8"
     >
       <div className="relative aspect-square overflow-hidden">
         {product.badges.length > 0 && (
@@ -31,7 +31,7 @@ export function ProductCard({ product }: { product: Product }) {
           alt={product.featuredImage.alt}
           fill
           sizes="(min-width: 640px) 288px, 256px"
-          className="object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+          className="object-contain transition-transform duration-300 group-hover:scale-105"
         />
       </div>
 
